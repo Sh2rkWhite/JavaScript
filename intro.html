@@ -1,18 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JavaScript</title>
-    <link rel="stylesheet" href="intro.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Прості кнопки</title>
+  <link rel="stylesheet" href="intro.css" />
 </head>
 <body>
-    <h1 button onclick="alert('пасхалко ')" >Вступ до JavaScript</h1>
-    
-    <p button onclick="alert('пасхалко ')">
-        JavaScript від 2005 року є стандарт що входят до HTML
-    
-    </p>
-    <button onclick="alert('Привіт')">Вітання</button>
+  <div class="box">
+    <h2>Кнопки повідомлень</h2>
+    <div class="buttons">
+      <button type="button" onclick="showText('Повідомлення 1: Привіт!')">Кнопка 1</button>
+      <button type="button" onclick="showText('Повідомлення 2: Все працює!')">Кнопка 2</button>
+      <button type="button" onclick="alert('Повідомлення 3: Вікно alert')">Кнопка 3</button>
+    </div>
+    <p id="result">Оберіть кнопку</p>
+  </div>
+
+  <script>
+    function showText(msg) {
+      document.getElementById('result').textContent = msg;
+    }
+  </script>
 </body>
 </html>
