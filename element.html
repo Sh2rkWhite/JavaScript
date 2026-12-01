@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Взаємодія JavaScript з елементами HTML</title>
+    <style>
+        body {
+            margin: 8px;
+            font-family: "Times New Roman", serif;
+        }
+
+        h1 {
+            max-width: 460px;
+            margin: 0 0 12px;
+            font-size: 27px;
+            line-height: 1.08;
+            font-weight: 700;
+        }
+
+        .calculator {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            box-sizing: border-box;
+            height: 22px;
+            border: 1px solid #777;
+            border-radius: 2px;
+            background: white;
+            font-family: "Times New Roman", serif;
+            font-size: 15px;
+        }
+
+        #number1 {
+            width: 120px;
+        }
+
+        #number2 {
+            width: 147px;
+        }
+
+        #operator {
+            height: 22px;
+            border: 1px solid #777;
+            border-radius: 2px;
+            background: white;
+            font-size: 15px;
+        }
+
+        #result {
+            width: 58px;
+        }
+
+        p {
+            max-width: 660px;
+            margin: 0;
+            font-size: 15px;
+            line-height: 1.15;
+        }
+    </style>
+</head>
+<body>
+    <h1>Взаємодія JavaScript з елементами HTML.</h1>
+
+    <div class="calculator">
+        <input id="number1" type="number" value="5">
+        <select id="operator" aria-label="Математична операція">
+            <option value="+">+</option>
+            <option value="-">-</option>
+            <option value="*">*</option>
+            <option value="/">/</option>
+        </select>
+        <input id="number2" type="number" value="6">
+        <span>=</span>
+        <input id="result" type="text" value="11" readonly>
+    </div>
+
+    <p>Найпростіший спосіб взаємодіяти з елементом - це задати йому аналогічний спосіб звернення до цього елемента буде аналогічним як до змінної з тим же іменем.</p>
+
+    <script>
+        const number1 = document.getElementById("number1");
+        const number2 = document.getElementById("number2");
+        const operator = document.getElementById("operator");
+        const result = document.getElementById("result");
+
+        function calculate() {
+            const first = Number(number1.value);
+            const second = Number(number2.value);
+
+            switch (operator.value) {
+                case "+":
+                    result.value = first + second;
+                    break;
+                case "-":
+                    result.value = first - second;
+                    break;
+                case "*":
+                    result.value = first * second;
+                    break;
+                case "/":
+                    result.value = second === 0 ? "Ділення на 0" : first / second;
+                    break;
+            }
+        }
+
+        number1.addEventListener("input", calculate);
+        number2.addEventListener("input", calculate);
+        operator.addEventListener("change", calculate);
+    </script>
+</body>
+</html>
