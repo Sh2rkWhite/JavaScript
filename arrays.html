@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arrays</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            padding: 40px 20px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: #1f2937;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+        }
+
+        h1 {
+            max-width: 1100px;
+            margin: 0 auto 12px;
+            color: #312e81;
+            font-size: clamp(28px, 5vw, 42px);
+            letter-spacing: -1px;
+        }
+
+        body > p,
+        #taskDiv {
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        body > p {
+            padding: 16px 20px;
+            border-left: 4px solid #6366f1;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 14px rgba(49, 46, 129, 0.08);
+            line-height: 1.6;
+        }
+
+        #taskDiv {
+            margin-top: 28px;
+            overflow-x: auto;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 18px 40px rgba(49, 46, 129, 0.12);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 680px;
+        }
+
+        th,
+        td {
+            padding: 15px 18px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            color: #ffffff;
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            font-size: 14px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        tbody tr {
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background-color: #eef2ff;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        td:last-child {
+            color: #4f46e5;
+            font-weight: 700;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 24px 12px;
+            }
+
+            body > p {
+                padding: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Множинні дані. Масиви. Об'єкти</h1>
+    <p>Масиви розширюють розуміння змінної на 
+        випадок, коли зберігається одразу послідовність
+        (множина) даних. 
+    </p>
+    <p>
+        Об'єкти також є комплексними даними, але,
+        на відміну від масивів, в яких є перелік даних,
+        об'єкти поєднують різнотипні дані до єдиного
+        блоку. Наприклад, назву справи, її важливість,
+        час, на який вона запланована тощо.
+    </p>
+    <div id="taskDiv"></div>
+    <script>
+        var obj = {  // об'єкт поміщуються в фігурні дужки
+        // в середині яких задаються пари ключ-значення
+
+        // ключ:  значення,
+        //   |     |
+            name: "Виконати домашнє завдання",
+            importance: "висока",
+        // імена ключів можуть бути з лапками, тоді
+        // вони можуть містити довільні символи  
+            "timeStart": "18:00",
+            "timeFinish": "19:00",
+        // значення без лапок - це числа та деякі інші типи
+            duration: 60,
+        };
+
+        var arr = [  // масиви поміщуються в квадратні дужки
+        // в середині яких задаються значення через кому
+            1, 2, 3, 4, 5,
+        // значення можуть бути різних типів, в тому числі об'єктами
+            obj,
+        ];
+
+        var tasks = [
+            {
+                name: "Виконати домашнє завдання",
+                importance: "висока",
+                timeStart: "18:00",
+                timeFinish: "19:00",
+                duration: 60
+            },
+            {
+                name: "Погуляти з собакою",
+                importance: "середня",
+                timeStart: "19:30",
+                timeFinish: "20:00",
+                duration: 30
+            },
+            {
+                name: "Приготувати вечерю",
+                importance: "висока",
+                timeStart: "20:00",
+                timeFinish: "21:00",
+                duration: 60
+            }
+        ];
+
+        var taskDiv = document.getElementById("taskDiv");
+        var table = "<table>";
+        table += "<thead><tr>";
+        table += "<th>Назва справи</th>";
+        table += "<th>Важливість</th>";
+        table += "<th>Час початку</th>";
+        table += "<th>Час завершення</th>";
+        table += "<th>Тривалість</th>";
+        table += "</tr></thead>";
+        table += "<tbody>";
+
+        for (var i = 0; i < tasks.length; i++) {
+            table += "<tr>";
+            table += "<td>" + tasks[i].name + "</td>";
+            table += "<td>" + tasks[i].importance + "</td>";
+            table += "<td>" + tasks[i].timeStart + "</td>";
+            table += "<td>" + tasks[i].timeFinish + "</td>";
+            table += "<td>" + tasks[i].duration + " хв</td>";
+            table += "</tr>";
+        }
+
+        table += "</tbody></table>";
+        taskDiv.innerHTML = table;
+    </script>
+</body>
+</html>
