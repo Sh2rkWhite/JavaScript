@@ -4,4 +4,4 @@
 
 ## ITSTEP Academy
 
-![Git, GitHub and JavaScript CLI](./Pasted%20Image.png)
+!Git, GitHub and JavaScript CLI
