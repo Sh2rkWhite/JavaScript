@@ -1,3 +1,7 @@
+# Конспект з JavaScript та Git
+
+Матеріали з JavaScript та Git.
+
 ## ITSTEP Academy
 
-![Git, GitHub и командная строка JavaScript — ITSTEP Academy, P-63]
+![Git, GitHub and JavaScript CLI](./Pasted%20Image.png)
